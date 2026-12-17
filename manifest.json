@@ -1,0 +1,23 @@
+{
+  "name": "Ruta a Strang — Álgebra Lineal",
+  "short_name": "RutaStrang",
+  "description": "Cuaderno PWA offline para pasar de cero a Linear Algebra and Learning from Data.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1d3557",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

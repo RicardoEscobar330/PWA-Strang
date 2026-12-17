@@ -1,0 +1,164 @@
+{
+  "modules": [
+    {
+      "id": 1,
+      "title": "Módulo 1: Vectores y Ax",
+      "summary": "Combinaciones lineales por columnas y dimensiones compatibles."
+    },
+    {
+      "id": 2,
+      "title": "Módulo 2: Sistemas y Vandermonde",
+      "summary": "Ajuste exacto Va = y frente a sistemas sobredeterminados Aa ≈ y."
+    },
+    {
+      "id": 3,
+      "title": "Módulo 3: Mínimos cuadrados",
+      "summary": "Ecuaciones normales AᵀAa = Aᵀy en modelos lineal, cuadrático y exponencial."
+    },
+    {
+      "id": 4,
+      "title": "Módulo 4: Puente a Strang",
+      "summary": "Lectura de dimensiones y factores en QR, valores propios y SVD."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "m1-comb",
+      "moduleId": 1,
+      "tag": "Concepto",
+      "title": "Construir A para combinar columnas",
+      "prompt": "Escribe la matriz A (2×2) cuyas columnas son v₁ = (1, 2) y v₂ = (3, 1).",
+      "data": "A = [ v₁  v₂ ]",
+      "matrixLabel": "Matriz A",
+      "rows": 2,
+      "cols": 2,
+      "tolerance": 0.01,
+      "expected": [[1, 3], [2, 1]],
+      "hints": [
+        "Cada vector columna ocupa una columna vertical completa, no una fila.",
+        "Primera columna: [1, 2]ᵀ; segunda columna: [3, 1]ᵀ.",
+        "A = [[1, 3], [2, 1]]."
+      ]
+    },
+    {
+      "id": "m2-vandermonde",
+      "moduleId": 2,
+      "tag": "Construcción",
+      "title": "Bloque inicial de Vandermonde (grado 2)",
+      "prompt": "Para x = 0, 1, 2 construye las primeras 3 filas de la matriz de Vandermonde [1, x, x²].",
+      "data": "P(x) = a₀ + a₁x + a₂x² en x ∈ {0, 1, 2}",
+      "matrixLabel": "Matriz V (3×3)",
+      "rows": 3,
+      "cols": 3,
+      "tolerance": 0.01,
+      "expected": [[1, 0, 0], [1, 1, 1], [1, 2, 4]],
+      "hints": [
+        "Cada fila evalúa las potencias crecientes de un punto xᵢ.",
+        "Fila i = [1, xᵢ, xᵢ²].",
+        "V = [[1, 0, 0], [1, 1, 1], [1, 2, 4]]."
+      ]
+    },
+    {
+      "id": "m3-lineal-normal",
+      "moduleId": 3,
+      "tag": "Caso aplicado",
+      "title": "Consumo eléctrico: ecuaciones normales",
+      "prompt": "Con modelo ŷ = a₀ + a₁x, calcula la matriz cuadrada AᵀA (2×2).",
+      "data": "(15, 12), (20, 15), (25, 19), (30, 22), (35, 27)",
+      "matrixLabel": "Matriz AᵀA",
+      "rows": 2,
+      "cols": 2,
+      "tolerance": 0.05,
+      "expected": [[5, 125], [125, 3375]],
+      "hints": [
+        "A tiene columna de unos y columna con los valores de x.",
+        "AᵀA = [[n, Σx], [Σx, Σx²]] con n = 5.",
+        "AᵀA = [[5, 125], [125, 3375]] (con Aᵀy = [95, 2560]ᵀ y a = [0.50, 0.74]ᵀ)."
+      ]
+    },
+    {
+      "id": "m3-cuadratico-normal",
+      "moduleId": 3,
+      "tag": "Caso aplicado",
+      "title": "Rendimiento agrícola: vector Aᵀy",
+      "prompt": "Para el modelo cuadrático ŷ = a₀ + a₁x + a₂x², completa el vector columna Aᵀy (3×1).",
+      "data": "(0, 2.1), (1, 4.9), (2, 6.2), (3, 5.8), (4, 3.9)",
+      "matrixLabel": "Vector Aᵀy",
+      "rows": 3,
+      "cols": 1,
+      "tolerance": 0.05,
+      "expected": [[22.9], [50.3], [144.3]],
+      "hints": [
+        "Multiplica cada columna de A ([1], [x], [x²]) por el vector y.",
+        "Aᵀy = [Σy, Σxy, Σx²y]ᵀ.",
+        "Aᵀy = [[22.9], [50.3], [144.3]]."
+      ]
+    },
+    {
+      "id": "m3-exp-normal",
+      "moduleId": 3,
+      "tag": "Caso aplicado",
+      "title": "Descarga de capacitor linealizada: AᵀA",
+      "prompt": "Con Y = ln(V) = A₀ + bt, calcula AᵀA (2×2) usando los tiempos t.",
+      "data": "(t, V): (0, 10.0), (2, 6.7), (4, 4.5), (6, 3.0), (8, 2.0)",
+      "matrixLabel": "Matriz AᵀA",
+      "rows": 2,
+      "cols": 2,
+      "tolerance": 0.05,
+      "expected": [[5, 20], [20, 120]],
+      "hints": [
+        "La linealización cambia V por ln(V), pero A sigue usando [1, t].",
+        "AᵀA = [[5, Σt], [Σt, Σt²]].",
+        "AᵀA = [[5, 20], [20, 120]] (con AᵀY ≈ [7.5005, 21.9574]ᵀ)."
+      ]
+    },
+    {
+      "id": "m4-strang-svd",
+      "moduleId": 4,
+      "tag": "Concepto",
+      "title": "Valores singulares en Σ (2×2)",
+      "prompt": "Para A = diag(4, 2), escribe la matriz Σ ordenada de mayor a menor valor singular.",
+      "data": "A = U Σ Vᵀ, σ₁ ≥ σ₂ ≥ 0",
+      "matrixLabel": "Matriz Σ",
+      "rows": 2,
+      "cols": 2,
+      "tolerance": 0.01,
+      "expected": [[4, 0], [0, 2]],
+      "hints": [
+        "Σ es diagonal y sus entradas no son negativas.",
+        "En Strang los valores singulares se ordenan σ₁ ≥ σ₂.",
+        "Σ = [[4, 0], [0, 2]]."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "symbol": "V",
+      "term": "Matriz de Vandermonde",
+      "dims": "n × n",
+      "meaning": "Evalúa potencias [1, x, …, xⁿ⁻¹] para interpolación exacta Va = y.",
+      "exerciseId": "m2-vandermonde"
+    },
+    {
+      "symbol": "AᵀA",
+      "term": "Matriz normal",
+      "dims": "n × n",
+      "meaning": "Matriz simétrica que aparece al proyectar b sobre el espacio columna C(A).",
+      "exerciseId": "m3-lineal-normal"
+    },
+    {
+      "symbol": "Aᵀy",
+      "term": "Lado derecho normal",
+      "dims": "n × 1",
+      "meaning": "Producto interno de cada columna de A con el vector observado y.",
+      "exerciseId": "m3-cuadratico-normal"
+    },
+    {
+      "symbol": "Σ",
+      "term": "Matriz de valores singulares (SVD)",
+      "dims": "m × n",
+      "meaning": "Contiene en su diagonal los factores de estiramiento σ₁ ≥ σ₂ ≥ … ≥ 0.",
+      "exerciseId": "m4-strang-svd"
+    }
+  ]
+}

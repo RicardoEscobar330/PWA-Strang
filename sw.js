@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ruta-strang-v5';
+const CACHE_NAME = 'ruta-strang-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,10 @@ const STATIC_ASSETS = [
   './css/styles.css',
   './js/app.js',
   './data/content.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-192.svg',
+  './icons/icon-512.svg',
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css'
 ];
 

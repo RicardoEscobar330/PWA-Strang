@@ -147,13 +147,24 @@ function openExercise(id) {
 
   document.getElementById('ex-feedback').className = 'alert d-none py-2 px-3 small';
   document.getElementById('hint-box').className = 'alert alert-info d-none py-2 px-3 small mb-0';
+  const nextButton = document.getElementById('btn-next-ex');
+  nextButton.classList.add('d-none');
+  delete nextButton.dataset.nextEx;
   switchView('practica');
+}
+
+function getNextExercise(exercise) {
+  const index = content.exercises.findIndex((item) => item.id === exercise.id);
+  return index >= 0 ? content.exercises[index + 1] || null : null;
 }
 
 function checkCurrentExercise() {
   const ex = content.exercises.find((e) => e.id === state.lastExerciseId);
   if (!ex) return;
 
+  const nextButton = document.getElementById('btn-next-ex');
+  nextButton.classList.add('d-none');
+  delete nextButton.dataset.nextEx;
   const cells = [...document.querySelectorAll('#matrix-grid .matrix-cell')];
   const expectedShapeIsValid = Array.isArray(ex.expected)
     && ex.expected.length === ex.rows
@@ -187,6 +198,16 @@ function checkCurrentExercise() {
     }
     fb.className = 'alert alert-success py-2 px-3 small';
     fb.textContent = 'Correcto. Matriz validada y progreso guardado en el dispositivo.';
+    const nextExercise = getNextExercise(ex);
+    if (nextExercise) {
+      nextButton.dataset.nextEx = nextExercise.id;
+      nextButton.textContent = nextExercise.moduleId === ex.moduleId
+        ? `Siguiente reto: ${nextExercise.title}`
+        : `Comenzar módulo ${nextExercise.moduleId}: ${nextExercise.title}`;
+      nextButton.classList.remove('d-none');
+    } else {
+      fb.textContent = 'Correcto. Completaste todos los retos de la ruta.';
+    }
     renderHome();
     renderRoadmap();
   } else {
@@ -397,6 +418,10 @@ async function init() {
     openExercise(state.lastExerciseId || content.exercises[0].id);
   });
   document.getElementById('btn-check').addEventListener('click', checkCurrentExercise);
+  document.getElementById('btn-next-ex').addEventListener('click', (event) => {
+    const nextId = event.currentTarget.dataset.nextEx;
+    if (nextId) openExercise(nextId);
+  });
   document.getElementById('btn-clear').addEventListener('click', () => {
     document.querySelectorAll('#matrix-grid .matrix-cell').forEach((c) => {
       c.value = '';
@@ -404,6 +429,7 @@ async function init() {
     });
     const feedback = document.getElementById('ex-feedback');
     feedback.className = 'alert d-none py-2 px-3 small';
+    document.getElementById('btn-next-ex').classList.add('d-none');
   });
   document.querySelectorAll('.hint-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -420,6 +446,8 @@ async function init() {
     event.target.classList.remove('is-valid', 'is-invalid');
     const feedback = document.getElementById('ex-feedback');
     feedback.className = 'alert d-none py-2 px-3 small';
+    document.getElementById('btn-next-ex').classList.add('d-none');
+    delete document.getElementById('btn-next-ex').dataset.nextEx;
   });
 
   document.getElementById('slider-x1').addEventListener('input', drawVectors);
